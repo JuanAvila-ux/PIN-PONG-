@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgCanvas" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1218"/>
+      <stop offset="50%" stop-color="#101921"/>
+      <stop offset="100%" stop-color="#070c10"/>
+    </linearGradient>
+    <radialGradient id="courtGlow" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#c8f169" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#6aaaff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#090d12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tableGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183648"/>
+      <stop offset="50%" stop-color="#102534"/>
+      <stop offset="100%" stop-color="#0b1721"/>
+    </linearGradient>
+    <linearGradient id="netGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c8f169" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#c8f169" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="paddleGlow1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff727c"/>
+      <stop offset="100%" stop-color="#b82633"/>
+    </linearGradient>
+    <linearGradient id="paddleGlow2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d9ff8a"/>
+      <stop offset="100%" stop-color="#9ad83c"/>
+    </linearGradient>
+    <filter id="neonBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#253542" stroke-width="0.8" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="520" fill="url(#bgCanvas)"/>
+  <rect width="1200" height="520" fill="url(#gridPattern)"/>
+  <rect width="1200" height="520" fill="url(#courtGlow)"/>
+
+  <!-- Perspective 3D Ping Pong Table -->
+  <g transform="translate(600, 290)">
+    <!-- Table shadow -->
+    <polygon points="-360,110 360,110 240,165 -240,165" fill="#000000" opacity="0.45"/>
+    
+    <!-- Table top surface in perspective -->
+    <polygon points="-350,20 350,20 460,135 -460,135" fill="url(#tableGrad)" stroke="#537b95" stroke-width="2"/>
+    
+    <!-- White Table Boundaries -->
+    <!-- Outer perimeter line -->
+    <polygon points="-345,23 345,23 453,132 -453,132" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.75"/>
+    
+    <!-- Center Dividing Line -->
+    <line x1="0" y1="20" x2="0" y2="135" stroke="#ffffff" stroke-width="2" opacity="0.75"/>
+    
+    <!-- Table Net -->
+    <polygon points="-360,5 360,5 360,24 -360,24" fill="url(#netGrad)" stroke="#c8f169" stroke-width="1.5" filter="url(#neonBlur)"/>
+    <line x1="-360" y1="5" x2="-360" y2="35" stroke="#c8f169" stroke-width="3"/>
+    <line x1="360" y1="5" x2="360" y2="35" stroke="#c8f169" stroke-width="3"/>
+    <!-- Net grid mesh -->
+    <line x1="-360" y1="14" x2="360" y2="14" stroke="#ffffff" stroke-width="1" opacity="0.5" stroke-dasharray="3,3"/>
+
+    <!-- Left Paddle (Red) -->
+    <g transform="translate(-260, 45) rotate(-22)">
+      <polygon points="12,18 20,12 36,44 28,50" fill="#cc8e4e"/>
+      <ellipse cx="0" cy="0" rx="34" ry="28" fill="url(#paddleGlow1)" filter="url(#neonBlur)"/>
+      <ellipse cx="0" cy="0" rx="30" ry="24" fill="#8f1e28"/>
+    </g>
+
+    <!-- Right Paddle (Lime) -->
+    <g transform="translate(250, 65) rotate(26)">
+      <polygon points="-12,18 -20,12 -36,44 -28,50" fill="#cc8e4e"/>
+      <ellipse cx="0" cy="0" rx="34" ry="28" fill="url(#paddleGlow2)" filter="url(#neonBlur)"/>
+      <ellipse cx="0" cy="0" rx="30" ry="24" fill="#20341d"/>
+    </g>
+
+    <!-- Ping Pong Ball with Motion Arc -->
+    <path d="M -180,20 Q -40,-65 65,15" fill="none" stroke="#c8f169" stroke-width="3" stroke-dasharray="6,4" opacity="0.85"/>
+    <circle cx="65" cy="15" r="11" fill="#ffffff" filter="url(#neonBlur)"/>
+    <circle cx="65" cy="15" r="8" fill="#f7fbfd"/>
+  </g>
+
+  <!-- Top Branding Header -->
+  <g transform="translate(70, 75)">
+    <rect x="-10" y="-10" width="220" height="34" rx="17" fill="#c8f16918" stroke="#c8f16940" stroke-width="1.2"/>
+    <circle cx="8" cy="7" r="4" fill="#c8f169"/>
+    <text x="22" y="11" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="700" fill="#c8f169" letter-spacing="2">
+      TEMPORADA OFICIAL · CLUB OS
+    </text>
+
+    <text y="70" font-family="'Space Grotesk', sans-serif" font-size="44" font-weight="800" fill="#ffffff" letter-spacing="-1">
+      Centro de Control y Comunidad
+    </text>
+
+    <text y="105" font-family="'DM Sans', sans-serif" font-size="16" fill="#8d9ea9" font-weight="400">
+      Torneos · Cuadros de Juego · Marcador en Vivo · Red Social de Jugadores y Chat
+    </text>
+  </g>
+
+  <!-- Right Floating Metric Badges -->
+  <g transform="translate(860, 65)">
+    <!-- Badge 1 -->
+    <g transform="translate(0, 0)">
+      <rect width="270" height="66" rx="14" fill="#141f27e6" stroke="#2c3e4b" stroke-width="1.2"/>
+      <circle cx="36" cy="33" r="18" fill="#c8f16922"/>
+      <text x="31" y="38" font-family="'Space Grotesk', sans-serif" font-size="16" fill="#c8f169" font-weight="700">🏓</text>
+      <text x="68" y="28" font-family="'Space Grotesk', sans-serif" font-size="16" fill="#ffffff" font-weight="700">Mesas &amp; Partidos</text>
+      <text x="68" y="48" font-family="'DM Sans', sans-serif" font-size="11" fill="#82949f">Asignación y arbitraje en vivo</text>
+    </g>
+
+    <!-- Badge 2 -->
+    <g transform="translate(0, 80)">
+      <rect width="270" height="66" rx="14" fill="#141f27e6" stroke="#2c3e4b" stroke-width="1.2"/>
+      <circle cx="36" cy="33" r="18" fill="#6aaaff22"/>
+      <text x="31" y="38" font-family="'Space Grotesk', sans-serif" font-size="16" fill="#6aaaff" font-weight="700">💬</text>
+      <text x="68" y="28" font-family="'Space Grotesk', sans-serif" font-size="16" fill="#ffffff" font-weight="700">Amigos &amp; Chat</text>
+      <text x="68" y="48" font-family="'DM Sans', sans-serif" font-size="11" fill="#82949f">Mensajería y perfiles sociales</text>
+    </g>
+  </g>
+</svg>

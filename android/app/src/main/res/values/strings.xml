@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Pingpong Manager</string>
+    <string name="title_activity_main">Pingpong Manager</string>
+    <string name="package_name">com.avila.duarte.pinpon</string>
+    <string name="custom_url_scheme">com.avila.duarte.pinpon</string>
+</resources>
